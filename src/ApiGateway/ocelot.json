@@ -1,0 +1,26 @@
+{
+  "Routes": [
+    {
+      "UpstreamPathTemplate": "/api/clientes/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "DownstreamPathTemplate": "/clientes/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "cliente-api", "Port": 82 } ]
+    },
+    {
+      "UpstreamPathTemplate": "/api/vehiculos/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "DownstreamPathTemplate": "/vehiculos/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "vehiculo-api", "Port": 81 } ]
+    },
+    {
+      "UpstreamPathTemplate": "/api/empleados/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "DownstreamPathTemplate": "/empleados/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "empleado-api", "Port": 83 } ]
+    }
+  ],
+  "GlobalConfiguration": { "BaseUrl": "http://localhost:80" }
+}

@@ -1,0 +1,44 @@
+services:
+  discovery:
+    image: steeltoeoss/eureka-server
+    container_name: discovery
+    ports:
+      - "8761:8761"
+
+  vehiculo-api:
+    build:
+      context: ./src/Vehiculo.Api
+    container_name: vehiculo-api
+    ports:
+      - "81:81"
+    environment:
+      - ASPNETCORE_URLS=http://0.0.0.0:81
+
+  cliente-api:
+    build:
+      context: ./src/Cliente.Api
+    container_name: cliente-api
+    ports:
+      - "82:82"
+    environment:
+      - ASPNETCORE_URLS=http://0.0.0.0:82
+
+  empleado-api:
+    build:
+      context: ./src/Empleado.Api
+    container_name: empleado-api
+    ports:
+      - "83:83"
+    environment:
+      - ASPNETCORE_URLS=http://0.0.0.0:83
+
+  apigateway:
+    build:
+      context: ./src/ApiGateway
+    container_name: apigateway
+    ports:
+      - "80:80"
+    depends_on:
+      - discovery
+      - vehiculo-api
+      - cliente-api
